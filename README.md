@@ -1,93 +1,53 @@
-# Daylist — MERN To-Do App
+TaskNest
 
-Daylist is a simple, accessible to-do list built with MongoDB, Express, React, and Node.js. Create tasks, mark them complete, and remove them.
+A simple personal task management application built using the MERN stack.
 
-## Features
+Features
 
-- Create, view, complete, and delete tasks
-- Persist tasks in MongoDB
-- Responsive interface with keyboard and screen-reader accessibility support
-- Express REST API with input validation
+Add new tasks
 
-## Tech stack
+View all tasks
 
-- **Frontend:** React, Vite
-- **Backend:** Node.js, Express
-- **Database:** MongoDB with Mongoose
+Mark tasks as completed
 
-## Requirements
+Update existing tasks
 
-- Node.js and npm
-- MongoDB Community Server running locally, or a MongoDB connection URI
+Delete tasks
 
-## Setup
+Store tasks using MongoDB
 
-Open two terminals in this project folder.
+Technologies Used
 
-### 1. Start MongoDB
+Frontend: React, Vite
 
-Make sure your MongoDB server is running. The default local connection is:
+Backend: Node.js, Express.js
 
-```text
-mongodb://127.0.0.1:27017/todo-mern-app
-```
+Database: MongoDB, Mongoose
 
-### 2. Install and start the backend
+Requirements
 
-```powershell
-cd backend
-npm install
-npm run dev
-```
+Node.js
 
-The API runs at `http://localhost:5000`.
+npm
 
-### 3. Install and start the frontend
+MongoDB
 
-In another terminal:
+Installation and Setup
 
-```powershell
-cd frontend
-npm install
-npm run dev
-```
+Backend
 
-Open the Vite URL shown in the terminal (by default, `http://localhost:5173`).
+cd Backend npm install npm run dev 
 
-## Configuration
+Frontend
 
-The backend reads `PORT` and `MONGODB_URI` from `backend/.env`. The frontend reads `VITE_API_URL` from `frontend/.env`.
+Open another terminal:
+cd Frontend npm install npm run dev 
+Open the local URL displayed in the terminal.
 
-Example backend configuration:
+API Endpoints
 
-```env
-PORT=5000
-MONGODB_URI=mongodb://127.0.0.1:27017/todo-mern-app
-```
+MethodEndpointDescriptionGET/api/healthCheck API statusGET/api/todosView tasksPOST/api/todosAdd a taskPUT/api/todos/:idUpdate a taskDELETE/api/todos/:idDelete a task 
 
-Example frontend configuration:
+Project Description
 
-```env
-VITE_API_URL=http://localhost:5000/api
-```
-
-Change these values for your own environment as needed. Do not commit credentials or secrets.
-
-## API endpoints
-
-| Method | Endpoint | Description |
-| --- | --- | --- |
-| `GET` | `/api/health` | Check API health |
-| `GET` | `/api/todos` | Get all tasks |
-| `POST` | `/api/todos` | Create a task with `{ "text": "..." }` |
-| `PUT` | `/api/todos/:id` | Update a task's `text` or `completed` value |
-| `DELETE` | `/api/todos/:id` | Delete a task |
-
-## Production build
-
-To build the frontend for production:
-
-```powershell
-cd frontend
-npm run build
-```
+TaskNest helps users organize their daily activities by creating, updating, completing, and deleting tasks through a simple interface.
