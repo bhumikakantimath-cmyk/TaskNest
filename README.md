@@ -1,6 +1,6 @@
 TaskNest
 
-A simple personal task management application built using the MERN stack.
+A personal task management application built using the MERN stack.
 
 Features
 
@@ -50,4 +50,4 @@ MethodEndpointDescriptionGET/api/healthCheck API statusGET/api/todosView tasksPO
 
 Project Description
 
-TaskNest helps users organize their daily activities by creating, updating, completing, and deleting tasks through a simple interface.
+TaskNest is a task management application that allows users to organize their daily activities by creating, updating, completing, and deleting tasks.
