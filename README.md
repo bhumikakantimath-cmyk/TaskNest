@@ -1,53 +1,93 @@
 TaskNest
 
-A personal task management application built using the MERN stack.
+Daylist is a simple, accessible to-do list built with MongoDB, Express, React, and Node.js. Create tasks, mark them complete, and remove them.
 
-Features
+## Features
 
-Add new tasks
+- Create, view, complete, and delete tasks
+- Persist tasks in MongoDB
+- Responsive interface with keyboard and screen-reader accessibility support
+- Express REST API with input validation
 
-View all tasks
+## Tech stack
 
-Mark tasks as completed
+- **Frontend:** React, Vite
+- **Backend:** Node.js, Express
+- **Database:** MongoDB with Mongoose
 
-Update existing tasks
+## Requirements
 
-Delete tasks
+- Node.js and npm
+- MongoDB Community Server running locally, or a MongoDB connection URI
 
-Store tasks using MongoDB
+## Setup
 
-Technologies Used
+Open two terminals in this project folder.
 
-Frontend: React, Vite
+### 1. Start MongoDB
 
-Backend: Node.js, Express.js
+Make sure your MongoDB server is running. The default local connection is:
 
-Database: MongoDB, Mongoose
+```text
+mongodb://127.0.0.1:27017/todo-mern-app
+```
 
-Requirements
+### 2. Install and start the backend
 
-Node.js
+```powershell
+cd backend
+npm install
+npm run dev
+```
 
-npm
+The API runs at `http://localhost:5000`.
 
-MongoDB
+### 3. Install and start the frontend
 
-Installation and Setup
+In another terminal:
 
-Backend
+```powershell
+cd frontend
+npm install
+npm run dev
+```
 
-cd Backend npm install npm run dev 
+Open the Vite URL shown in the terminal (by default, `http://localhost:5173`).
 
-Frontend
+## Configuration
 
-Open another terminal:
-cd Frontend npm install npm run dev 
-Open the local URL displayed in the terminal.
+The backend reads `PORT` and `MONGODB_URI` from `backend/.env`. The frontend reads `VITE_API_URL` from `frontend/.env`.
 
-API Endpoints
+Example backend configuration:
 
-MethodEndpointDescriptionGET/api/healthCheck API statusGET/api/todosView tasksPOST/api/todosAdd a taskPUT/api/todos/:idUpdate a taskDELETE/api/todos/:idDelete a task 
+```env
+PORT=5000
+MONGODB_URI=mongodb://127.0.0.1:27017/todo-mern-app
+```
 
-Project Description
+Example frontend configuration:
 
-TaskNest is a task management application that allows users to organize their daily activities by creating, updating, completing, and deleting tasks.
+```env
+VITE_API_URL=http://localhost:5000/api
+```
+
+Change these values for your own environment as needed. Do not commit credentials or secrets.
+
+## API endpoints
+
+| Method | Endpoint | Description |
+| --- | --- | --- |
+| `GET` | `/api/health` | Check API health |
+| `GET` | `/api/todos` | Get all tasks |
+| `POST` | `/api/todos` | Create a task with `{ "text": "..." }` |
+| `PUT` | `/api/todos/:id` | Update a task's `text` or `completed` value |
+| `DELETE` | `/api/todos/:id` | Delete a task |
+
+## Production build
+
+To build the frontend for production:
+
+```powershell
+cd frontend
+npm run build
+```
